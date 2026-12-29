@@ -62,8 +62,11 @@
     if (btn) applyLang(btn.dataset.setlang);
   });
 
-  /* initial sync (class already set by inline head script) */
-  applyLang(isJa() ? 'ja' : 'en');
+  /* initial sync (class already set by inline head script);
+     ?lang=ja|en from partner links overrides the stored choice */
+  let urlLang = null;
+  try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  applyLang(urlLang === 'ja' || urlLang === 'en' ? urlLang : (isJa() ? 'ja' : 'en'));
 
   /* ── Sticky nav shadow on scroll ─────────────────────────── */
   const header = document.getElementById('site-header');

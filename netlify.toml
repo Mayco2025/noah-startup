@@ -10,6 +10,9 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; frame-src https://drive.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
 
 [[redirects]]
   from = "/consulting"
@@ -39,4 +42,19 @@
 [[redirects]]
   from = "/ethiomirai-nihongo.html"
   to = "/maya-nihongo.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/japan-ready"
+  to = "https://lihiqe.com/train.html"
+  status = 301
+
+[[redirects]]
+  from = "/japan-ready.html"
+  to = "https://lihiqe.com/train.html"
   status = 301
